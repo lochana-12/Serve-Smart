@@ -386,7 +386,7 @@ or terminate the existing process.
 
 B.Tech – Information Technology
 
-Vishnu Institute of Technology
+Vishnu Institute of Technology- VITB
 
 GitHub:
 https://github.com/lochana-12
