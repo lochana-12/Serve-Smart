@@ -1,275 +1,404 @@
-# Serve Smart - Real-Time Table Order & Billing System
+# 🍽️ Serve Smart – AI-Enhanced Real-Time Restaurant Ordering & Billing System
 
-## 📋 Overview
+A modern full-stack restaurant ordering and billing system that enables customers to browse menu items, place digital orders, calculate bills instantly, and track order status in real time.
 
-Serve Smart is a comprehensive real-time table order and billing system designed for restaurants and cafes. It features a backend API built with Node.js/Express and a responsive frontend for seamless order management.
-
-## 🏗️ Project Structure
-
-```
-Serve-Smart/
-├── backend/
-│   ├── config/
-│   │   └── db.js              # Database configuration
-│   ├── controllers/
-│   │   ├── menuController.js  # Menu CRUD logic
-│   │   └── orderController.js # Order CRUD logic
-│   ├── routes/
-│   │   ├── menuRoutes.js      # Menu API endpoints
-│   │   └── orderRoutes.js     # Order API endpoints
-│   ├── server.js              # Main Express server
-│   ├── package.json           # Dependencies
-│   ├── .env                   # Environment variables
-│   └── db.sql                 # Database schema
-└── frontend/
-    └── (Frontend files)
-```
-
-## 🚀 Quick Start
-
-### Prerequisites
-- Node.js (v14 or higher)
-- npm (v6 or higher)
-- MySQL (v5.7 or higher)
-
-### Backend Setup
-
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/lochana-12/Serve-Smart.git
-   cd Serve-Smart/backend
-   ```
-
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Configure environment variables**
-   - Copy `.env` file or create it with the following:
-   ```env
-   NODE_ENV=development
-   PORT=3000
-   
-   DB_HOST=localhost
-   DB_USER=root
-   DB_PASSWORD=
-   DB_NAME=servesmart
-   DB_PORT=3306
-   
-   API_BASE_URL=http://localhost:3000
-   CORS_ORIGIN=*
-   LOG_LEVEL=debug
-   ```
-
-4. **Setup database**
-   - Import the SQL schema:
-   ```bash
-   mysql -u root -p < db.sql
-   ```
-   - Or run manually in MySQL:
-   ```sql
-   SOURCE db.sql;
-   ```
-
-5. **Start the server**
-   - Production:
-     ```bash
-     npm start
-     ```
-   - Development (with auto-reload):
-     ```bash
-     npm run dev
-     ```
-
-   The server will start at `http://localhost:3000`
-
-## 📡 API Endpoints
-
-### Menu Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/menu` | Get all menu items |
-| GET | `/api/menu/:id` | Get menu item by ID |
-| GET | `/api/menu/category/:category` | Get items by category |
-| POST | `/api/menu` | Create new menu item |
-| PUT | `/api/menu/:id` | Update menu item |
-| DELETE | `/api/menu/:id` | Delete menu item |
-
-### Order Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/orders` | Get all orders |
-| GET | `/api/orders/:id` | Get order by ID |
-| GET | `/api/orders/table/:tableNumber` | Get orders for table |
-| GET | `/api/orders/status/pending` | Get pending orders |
-| POST | `/api/orders` | Create new order |
-| PUT | `/api/orders/:id` | Update order status |
-| DELETE | `/api/orders/:id` | Delete order |
-
-### Health & Status
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/` | API welcome message |
-| GET | `/health` | Server health check |
-
-## 📝 Example API Requests
-
-### Create a Menu Item
-```bash
-curl -X POST http://localhost:3000/api/menu \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Grilled Chicken",
-    "category": "Main Course",
-    "price": 399.99,
-    "description": "Succulent grilled chicken breast"
-  }'
-```
-
-### Create an Order
-```bash
-curl -X POST http://localhost:3000/api/orders \
-  -H "Content-Type: application/json" \
-  -d '{
-    "table_number": 5,
-    "items": [
-      {
-        "menu_id": 1,
-        "quantity": 2,
-        "price": 299.00
-      },
-      {
-        "menu_id": 7,
-        "quantity": 1,
-        "price": 49.00
-      }
-    ]
-  }'
-```
-
-### Update Order Status
-```bash
-curl -X PUT http://localhost:3000/api/orders/1 \
-  -H "Content-Type: application/json" \
-  -d '{
-    "status": "ready"
-  }'
-```
-
-## 🗄️ Database Schema
-
-### Menu Table
-- `id` - Primary key
-- `name` - Dish name
-- `category` - Food category (Pizza, Burger, etc.)
-- `price` - Decimal price
-- `description` - Item description
-- `is_available` - Availability status
-- `created_at`, `updated_at` - Timestamps
-
-### Orders Table
-- `id` - Primary key
-- `table_number` - Table identifier
-- `total_amount` - Order total
-- `status` - Order status (pending, confirmed, preparing, ready, served, completed, cancelled)
-- `notes` - Special instructions
-- `created_at`, `updated_at` - Timestamps
-
-### Order Items Table
-- `id` - Primary key
-- `order_id` - Foreign key to orders
-- `menu_id` - Foreign key to menu
-- `quantity` - Item quantity
-- `price` - Item price at time of order
-- `special_requests` - Item-specific notes
-
-## 🔧 Technologies Used
-
-- **Backend Framework**: Express.js
-- **Database**: MySQL
-- **Runtime**: Node.js
-- **Package Manager**: npm
-- **Environment Management**: dotenv
-- **API Middleware**: CORS, Body Parser
-
-## 📦 Dependencies
-
-- `express` (^4.18.2) - Web framework
-- `cors` (^2.8.5) - Cross-origin resource sharing
-- `body-parser` (^1.20.2) - Request body parsing
-- `mysql2` (^3.6.5) - MySQL driver
-- `dotenv` (^16.3.1) - Environment variable management
-
-### Development Dependencies
-- `nodemon` (^3.0.1) - Development auto-reload
-
-## 🛠️ Development
-
-### File Structure Explanation
-
-```
-backend/
-├── config/
-│   └── db.js              # Database connection and queries
-├── controllers/
-│   ├── menuController.js  # Business logic for menu operations
-│   └── orderController.js # Business logic for order operations
-├── routes/
-│   ├── menuRoutes.js      # Route definitions for /api/menu
-│   └── orderRoutes.js     # Route definitions for /api/orders
-├── server.js              # Express app setup and middleware
-├── package.json           # Project metadata and dependencies
-├── .env                   # Environment configuration (not versioned)
-└── db.sql                 # Database initialization script
-```
-
-## 📊 Order Status Workflow
-
-```
-pending → confirmed → preparing → ready → served → completed
-   ↓
-   └─────────────────→ cancelled
-```
-
-## 🔐 Security Notes
-
-- Environment variables are not committed to the repository
-- Database passwords should be stored in `.env`
-- CORS is configured to allow all origins (change in production)
-- Input validation is performed on all endpoints
-- SQL injection is prevented using parameterized queries
-
-## 🐛 Troubleshooting
-
-### Database Connection Issues
-- Verify MySQL is running: `mysql -u root -p`
-- Check `.env` database credentials
-- Ensure database `servesmart` exists: `CREATE DATABASE servesmart;`
-
-### Port Already in Use
-- Change `PORT` in `.env`
-- Or kill existing process: `lsof -i :3000`
-
-### Module Not Found
-- Run `npm install` again
-- Delete `node_modules` and reinstall: `rm -rf node_modules && npm install`
-
-## 📄 License
-
-This project is licensed under the MIT License.
-
-## 👤 Author
-
-**Lochana**
-
-## 📞 Support
-
-For issues or questions, please create an issue in the GitHub repository.
+Built using **HTML, CSS, JavaScript, Node.js, Express.js, and MySQL**, Serve Smart simplifies restaurant operations while enhancing the customer experience with an **AI-inspired Nutrition Meter** that promotes healthier food choices.
 
 ---
 
-**Happy Serving! 🍽️**
+## 📌 Project Overview
+
+Serve Smart is designed to eliminate traditional paper-based ordering by providing a fast, responsive, and user-friendly digital ordering system.
+
+Customers can browse categorized food items, add them to their cart, view the total bill with GST, place orders digitally, and monitor order status in real time.
+
+The project follows a **REST API architecture** where the frontend communicates with a Node.js backend, which stores and retrieves data from a MySQL database.
+
+One of the key highlights of this project is the **AI Nutrition Meter**, which analyzes the nutritional quality of the selected food items and provides health insights and smart recommendations.
+
+---
+
+# ✨ Features
+
+### 🍴 Smart Digital Menu
+
+- Browse food items by category
+- Beautiful responsive UI
+- Food images for every menu item
+- Starters, Main Course, Desserts and Beverages
+
+### 🛒 Smart Cart
+
+- Increase/Decrease item quantity
+- Remove items from cart
+- Live bill calculation
+- Automatic GST calculation
+
+### 🪑 Table Management
+
+- Select restaurant table
+- Place table-specific orders
+- Instant order confirmation
+
+### 📦 Order Tracking
+
+- Live order status
+- Recently placed orders
+- Auto-refresh every few seconds
+
+### 🗄 Database Integration
+
+- Stores menu items
+- Stores customer orders
+- Stores ordered items
+- Updates order status
+
+### 🤖 AI Nutrition Meter (Unique Feature)
+
+Serve Smart introduces an AI-inspired Nutrition Meter that encourages healthier eating habits.
+
+After customers add food items to the cart, the Nutrition Meter analyzes the complete order and displays:
+
+- 🔥 Estimated Calories
+- 💪 Protein Level
+- 🥗 Fat Level
+- ❤️ Healthy Score
+- ⚠ Health Warnings
+- 🥬 Smart Food Recommendations
+
+### Example
+
+```
+Today's Meal
+
+Calories      ███████░░
+
+Protein       █████░░░
+
+Fat           ████████░
+
+Healthy Score
+
+78%
+
+⚠ Your meal contains high sugar.
+
+🥗 Consider adding a Green Salad.
+```
+
+This feature makes Serve Smart more than just an ordering system—it also promotes healthy food choices and improves the dining experience.
+
+---
+
+# 🏗 Project Structure
+
+```
+Serve-Smart/
+│
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── models/
+│   ├── routes/
+│   ├── package.json
+│   ├── server.js
+│   ├── db.sql
+│   └── menu_additions.sql
+│
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   └── index.html
+│
+└── README.md
+```
+
+---
+
+# 💻 Technologies Used
+
+| Layer | Technology |
+|--------|------------|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MySQL |
+| API | REST API |
+| Version Control | Git |
+| Repository | GitHub |
+
+---
+
+# 🚀 Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/lochana-12/Serve-Smart.git
+```
+
+```
+cd Serve-Smart
+```
+
+---
+
+## Backend Setup
+
+Move into backend folder
+
+```bash
+cd backend
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Create a `.env` file
+
+```env
+PORT=3000
+
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=servesmart
+DB_PORT=3306
+```
+
+Import the database
+
+```bash
+mysql -u root -p < db.sql
+```
+
+Run the backend
+
+```bash
+node server.js
+```
+
+Server runs at
+
+```
+http://localhost:3000
+```
+
+---
+
+## Frontend
+
+Open
+
+```
+frontend/index.html
+```
+
+or use Live Server.
+
+---
+
+# 📡 REST API Endpoints
+
+## Menu
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/menu |
+| POST | /api/menu |
+| PUT | /api/menu/:id |
+| DELETE | /api/menu/:id |
+
+---
+
+## Orders
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/orders |
+| POST | /api/orders |
+| PUT | /api/orders/:id |
+| DELETE | /api/orders/:id |
+
+---
+
+# 🗄 Database Tables
+
+## Menu
+
+- id
+- name
+- category
+- price
+- description
+- image_url
+- availability
+
+---
+
+## Orders
+
+- id
+- table_number
+- total_amount
+- status
+- created_at
+
+---
+
+## Order Items
+
+- id
+- order_id
+- menu_id
+- quantity
+- price
+
+---
+
+# 🔄 Order Workflow
+
+```
+Customer
+
+↓
+
+Browse Menu
+
+↓
+
+Select Food
+
+↓
+
+Add to Cart
+
+↓
+
+AI Nutrition Analysis
+
+↓
+
+Select Table
+
+↓
+
+Place Order
+
+↓
+
+Backend API
+
+↓
+
+MySQL Database
+
+↓
+
+Kitchen
+
+↓
+
+Order Status Updated
+```
+
+---
+
+# 📈 Project Highlights
+
+- Full Stack Restaurant Management System
+- Responsive User Interface
+- RESTful API Architecture
+- Real-Time Order Tracking
+- MySQL Database Integration
+- Automatic Bill Calculation
+- AI-inspired Nutrition Meter
+- Health Recommendation System
+- Modular Backend Architecture
+- Easy to Scale and Maintain
+
+---
+
+# 🚀 Future Enhancements
+
+- QR Code Ordering
+- Online Payment Gateway
+- Customer Login System
+- Admin Dashboard
+- Chef Dashboard
+- Inventory Management
+- AI Food Recommendation Engine
+- Personalized Meal Suggestions
+- Order Analytics Dashboard
+- Customer Feedback System
+
+---
+
+# 🔐 Security
+
+- Environment variables stored in `.env`
+- Parameterized SQL queries
+- Modular backend architecture
+- REST API validation
+- Secure database connectivity
+
+---
+
+# 🐞 Troubleshooting
+
+### Database Connection Error
+
+- Ensure MySQL is running
+- Verify `.env` credentials
+- Create the database
+
+```sql
+CREATE DATABASE servesmart;
+```
+
+---
+
+### Module Not Found
+
+```bash
+npm install
+```
+
+---
+
+### Port Already In Use
+
+Change the port inside
+
+```
+.env
+```
+
+or terminate the existing process.
+
+---
+
+# 👩‍💻 Author
+
+**Lochana Vasamsetti**
+
+B.Tech – Information Technology
+
+Vishnu Institute of Technology
+
+GitHub:
+https://github.com/lochana-12
+
+---
+
+# ⭐ If you like this project
+
+Please consider giving it a ⭐ on GitHub!
+
+---
+
+---
+
+**Serve Smart – Making Restaurant Ordering Faster, Smarter, and Healthier 🍽️**
