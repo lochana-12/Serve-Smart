@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serve Smart - Real-Time Table Order & Billing System</title>
+<meta name="description" content="Serve Smart — a real-time table order and billing system for modern restaurants.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================
+     NAVIGATION
+     ============================================ -->
+<header class="site-nav" id="site-nav">
+    <div class="nav-inner">
+        <a href="#top" class="brand">
+            <span class="brand-mark">S</span>
+            <span class="brand-text">Serve Smart</span>
+        </a>
+
+        <nav class="nav-links" id="nav-links">
+            <a href="#top" class="nav-link">Home</a>
+            <a href="#menu" class="nav-link">Menu</a>
+            <a href="#order" class="nav-link">Orders</a>
+            <a href="#tables" class="nav-link">Dashboard</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <span class="nav-clock" id="current-time"></span>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark / light mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="nav-burger" id="nav-burger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="top">
+
+    <!-- ============================================
+         HERO
+         ============================================ -->
+    <section class="hero" id="hero">
+        <div class="hero-media" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80&auto=format');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content reveal">
+            <span class="eyebrow">Serve Smart · Table Order &amp; Billing</span>
+            <h1 class="hero-title">Experience Smart Dining</h1>
+            <p class="hero-subtitle">Fast &bull; Easy &bull; Contactless Restaurant Management</p>
+            <a href="#menu" class="btn btn-cta ripple">
+                Order Now <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+        <a href="#stats" class="scroll-cue" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+    </section>
+
+    <!-- ============================================
+         STATS
+         ============================================ -->
+    <section class="stats" id="stats">
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <span class="stat-number" data-count="5000" data-suffix="+">0</span>
+                <span class="stat-label">Orders Completed</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number" data-count="120" data-suffix="+">0</span>
+                <span class="stat-label">Menu Items</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number" data-count="2500" data-suffix="+">0</span>
+                <span class="stat-label">Happy Customers</span>
+            </div>
+            <div class="stat-card reveal">
+                <span class="stat-number" data-count="30" data-suffix="+">0</span>
+                <span class="stat-label">Staff Members</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MENU + LIVE ORDER (FUNCTIONAL — DO NOT ALTER IDS)
+         ============================================ -->
+    <section class="app-section" id="menu">
+        <div class="section-head reveal">
+            <span class="eyebrow">Live Menu</span>
+            <h2 class="section-title">Build Your Order</h2>
+            <p class="section-sub">Pick a table, add dishes, and send it straight to the kitchen.</p>
+        </div>
+
+        <div class="app-wrapper reveal">
+            <div class="content-wrapper">
+                <!-- Left Panel: Menu -->
+                <section class="menu-section">
+                    <div class="menu-section-head">
+                        <h2>Menu</h2>
+                        <div class="menu-search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="menu-search-input" placeholder="Search dishes… e.g. paneer, pizza, biryani" autocomplete="off">
+                        </div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-category="all">All</button>
+                            <button class="filter-btn" data-category="appetizers">🍤 Appetizers</button>
+                            <button class="filter-btn" data-category="main course">🍛 Main Course</button>
+                            <button class="filter-btn" data-category="pizza">🍕 Pizza</button>
+                            <button class="filter-btn" data-category="burgers">🍔 Burgers</button>
+                            <button class="filter-btn" data-category="wraps">🥙 Wraps</button>
+                            <button class="filter-btn" data-category="rice & bowls">🍚 Rice &amp; Bowls</button>
+                            <button class="filter-btn" data-category="indian specials">🥘 Indian Specials</button>
+                            <button class="filter-btn" data-category="sides">🍟 Sides</button>
+                            <button class="filter-btn" data-category="salads">🥗 Salads</button>
+                            <button class="filter-btn" data-category="beverages">🥤 Beverages</button>
+                            <button class="filter-btn" data-category="desserts">🍰 Desserts</button>
+                        </div>
+                    </div>
+                    <div class="menu-items" id="menu-items">
+                        <!-- Menu items will be loaded here by JavaScript -->
+                        <div class="menu-skeleton" id="menu-skeleton">
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                            <div class="skeleton-card"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Right Panel: Order Summary & Billing -->
+                <section class="order-section" id="order">
+                    <div class="order-card">
+                        <h2>Table Order</h2>
+
+                        <div class="table-selector">
+                            <label for="table-number">Select Table:</label>
+                            <select id="table-number">
+                                <option value="">-- Choose Table --</option>
+                                <option value="1">Table 1</option>
+                                <option value="2">Table 2</option>
+                                <option value="3">Table 3</option>
+                                <option value="4">Table 4</option>
+                                <option value="5">Table 5</option>
+                                <option value="6">Table 6</option>
+                                <option value="7">Table 7</option>
+                                <option value="8">Table 8</option>
+                                <option value="9">Table 9</option>
+                                <option value="10">Table 10</option>
+                            </select>
+                        </div>
+
+                        <div class="order-items-container">
+                            <h3>Order Items</h3>
+                            <div class="order-items" id="order-items">
+                                <p class="empty-message">No items added yet</p>
+                            </div>
+                        </div>
+
+                        <!-- Bill Summary -->
+                        <div class="bill-summary">
+                            <div class="summary-row">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">₹0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Tax (5%):</span>
+                                <span id="tax">₹0.00</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Total:</span>
+                                <span id="total">₹0.00</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="btn btn-primary ripple" id="place-order-btn">Place Order</button>
+                            <button class="btn btn-secondary ripple" id="clear-order-btn">Clear Order</button>
+                        </div>
+                    </div>
+
+                    <!-- Order Status -->
+                    <div class="order-status-card">
+                        <h2>Order Status</h2>
+                        <div class="status-items" id="order-status">
+                            <p class="empty-message">No orders placed</p>
+                        </div>
+                    </div>
+
+                    <!-- ============================================
+                         🧠 SMART NUTRITION ANALYZER (new, additive)
+                         Purely presentational: reads the already-
+                         rendered #order-items DOM that main.js
+                         updates and never touches cart/order state.
+                         ============================================ -->
+                    <div class="nutrition-card" id="nutrition-card">
+                        <div class="nutrition-head">
+                            <span class="nutrition-title">🍽 Smart Nutrition Analyzer</span>
+                            <span class="nutrition-live-dot"></span>
+                        </div>
+
+                        <div class="nutrition-empty" id="nutrition-empty">
+                            Add items to your order to see a live nutrition breakdown.
+                        </div>
+
+                        <div class="nutrition-body" id="nutrition-body" style="display:none;">
+                            <div class="nutrition-score-ring">
+                                <svg viewBox="0 0 120 120" class="score-svg">
+                                    <circle cx="60" cy="60" r="52" class="score-track"></circle>
+                                    <circle cx="60" cy="60" r="52" class="score-fill" id="score-fill-circle"></circle>
+                                </svg>
+                                <div class="score-value">
+                                    <span id="healthy-score-num">0</span>
+                                    <small>/100</small>
+                                </div>
+                            </div>
+                            <div class="score-label" id="healthy-score-label">🩺 Healthy Score</div>
+
+                            <div class="nutrient-bars">
+                                <div class="nutrient-row">
+                                    <span class="nutrient-label">🔥 Calories</span>
+                                    <div class="nutrient-track"><div class="nutrient-fill fill-cal" id="bar-calories"></div></div>
+                                    <span class="nutrient-value" id="val-calories">0 kcal</span>
+                                </div>
+                                <div class="nutrient-row">
+                                    <span class="nutrient-label">💪 Protein</span>
+                                    <div class="nutrient-track"><div class="nutrient-fill fill-protein" id="bar-protein"></div></div>
+                                    <span class="nutrient-value" id="val-protein">0 g</span>
+                                </div>
+                                <div class="nutrient-row">
+                                    <span class="nutrient-label">🥖 Carbs</span>
+                                    <div class="nutrient-track"><div class="nutrient-fill fill-carbs" id="bar-carbs"></div></div>
+                                    <span class="nutrient-value" id="val-carbs">0 g</span>
+                                </div>
+                                <div class="nutrient-row">
+                                    <span class="nutrient-label">🥑 Fat</span>
+                                    <div class="nutrient-track"><div class="nutrient-fill fill-fat" id="bar-fat"></div></div>
+                                    <span class="nutrient-value" id="val-fat">0 g</span>
+                                </div>
+                                <div class="nutrient-row">
+                                    <span class="nutrient-label">🍬 Sugar</span>
+                                    <div class="nutrient-track"><div class="nutrient-fill fill-sugar" id="bar-sugar"></div></div>
+                                    <span class="nutrient-value" id="val-sugar">0 g</span>
+                                </div>
+                            </div>
+
+                            <div class="nutrition-recommendations" id="nutrition-recommendations"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CHEF'S SPECIAL
+         ============================================ -->
+    <section class="chefs-special">
+        <div class="chefs-special-inner reveal">
+            <div class="chefs-special-media" style="background-image:url('https://images.unsplash.com/photo-1517244683847-7456b63c5969?w=1200&q=80&auto=format');"></div>
+            <div class="chefs-special-copy">
+                <span class="badge-off">20% OFF</span>
+                <span class="eyebrow">Chef's Special</span>
+                <h2 class="section-title">Today's Recommendation</h2>
+                <p>A hand-picked dish from our head chef, made fresh daily with seasonal ingredients — today only, at a special price.</p>
+                <a href="#menu" class="btn btn-cta ripple">View Menu <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         TABLE AVAILABILITY (VISUAL DEMO ONLY)
+         ============================================ -->
+    <section class="tables-section" id="tables">
+        <div class="section-head reveal">
+            <span class="eyebrow">Live Floor Plan</span>
+            <h2 class="section-title">Table Availability</h2>
+            <p class="section-sub">A quick visual snapshot for the host stand — demo view.</p>
+        </div>
+        <div class="tables-grid reveal" id="table-availability">
+            <!-- populated by ui.js, purely visual/demo -->
+        </div>
+        <div class="tables-legend reveal">
+            <span><i class="legend-dot dot-available"></i> Available</span>
+            <span><i class="legend-dot dot-occupied"></i> Occupied</span>
+            <span><i class="legend-dot dot-reserved"></i> Reserved</span>
+        </div>
+    </section>
+
+    <!-- ============================================
+         REVIEWS
+         ============================================ -->
+    <section class="reviews">
+        <div class="section-head reveal">
+            <span class="eyebrow">Guest Stories</span>
+            <h2 class="section-title">What Our Guests Say</h2>
+        </div>
+        <div class="reviews-track-wrap reveal">
+            <div class="reviews-track" id="reviews-track">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Ordering from the table was effortless — food arrived faster than we expected and the bill was spot on."</p>
+                    <div class="reviewer">— Ananya R.</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Loved being able to browse the full menu and track our order status without flagging anyone down."</p>
+                    <div class="reviewer">— Karthik M.</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★☆</div>
+                    <p>"Clean, modern experience. The Chef's Special recommendation was a great touch."</p>
+                    <div class="reviewer">— Priya S.</div>
+                </div>
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Contactless, quick, and the spin-the-wheel discount made dessert even sweeter."</p>
+                    <div class="reviewer">— Rohan D.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GALLERY
+         ============================================ -->
+    <section class="gallery">
+        <div class="section-head reveal">
+            <span class="eyebrow">Inside Serve Smart</span>
+            <h2 class="section-title">Food &amp; Ambience</h2>
+        </div>
+        <div class="gallery-grid reveal">
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80&auto=format');"></div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800&q=80&auto=format');"></div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80&auto=format');"></div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=800&q=80&auto=format');"></div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800&q=80&auto=format');"></div>
+            <div class="gallery-item" style="background-image:url('https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=800&q=80&auto=format');"></div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SPIN & WIN
+         ============================================ -->
+    <section class="spin-section">
+        <div class="spin-inner reveal">
+            <div class="spin-copy">
+                <span class="eyebrow">Just For Fun</span>
+                <h2 class="section-title">Spin &amp; Win</h2>
+                <p>Try your luck for a discount or a free treat on the house. One spin per visit!</p>
+                <button class="btn btn-cta ripple" id="spin-trigger-btn">Try Your Luck</button>
+            </div>
+            <div class="spin-wheel-wrap">
+                <div class="wheel-pointer"></div>
+                <div class="wheel" id="spin-wheel">
+                    <div class="wheel-center">SPIN</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT
+         ============================================ -->
+    <section class="contact" id="contact">
+        <div class="section-head reveal">
+            <span class="eyebrow">Visit Us</span>
+            <h2 class="section-title">Get In Touch</h2>
+        </div>
+        <div class="contact-grid reveal">
+            <div class="contact-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <h3>Address</h3>
+                <p>221B Curry Lane, Food Street<br>Vijayawada, Andhra Pradesh 520010</p>
+            </div>
+            <div class="contact-card">
+                <i class="fa-solid fa-phone"></i>
+                <h3>Phone</h3>
+                <p>+91 98765 43210</p>
+            </div>
+            <div class="contact-card">
+                <i class="fa-solid fa-envelope"></i>
+                <h3>Email</h3>
+                <p>hello@servesmart.example</p>
+            </div>
+            <div class="contact-card">
+                <i class="fa-solid fa-clock"></i>
+                <h3>Working Hours</h3>
+                <p>Mon – Sun: 11:00 AM – 11:00 PM</p>
+            </div>
+        </div>
+        <div class="map-placeholder reveal">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Map preview — connect Google Maps here</span>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <span class="brand-mark">S</span>
+            <span class="brand-text">Serve Smart</span>
+            <p>Real-time table order &amp; billing for modern restaurants.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <a href="#top">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#order">Orders</a>
+            <a href="#tables">Dashboard</a>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <a href="#contact">221B Curry Lane, Vijayawada</a>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+            <a href="mailto:servesmart@gmail.com">servesmart@gmail.com</a>
+        </div>
+        <div class="footer-col">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; <span id="footer-year"></span> Serve Smart. All rights reserved.
+    </div>
+</footer>
+
+<!-- ============================================
+     MODALS (FUNCTIONAL — DO NOT ALTER IDS)
+     ============================================ -->
+<div class="modal" id="order-modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h2>Order Confirmation</h2>
+        <div class="modal-body">
+            <p>Table Number: <strong id="modal-table"></strong></p>
+            <div class="modal-items" id="modal-items"></div>
+            <div class="modal-total">
+                <p>Total Amount: <strong id="modal-total"></strong></p>
+            </div>
+        </div>
+        <div class="modal-buttons">
+            <button class="btn btn-primary ripple" id="confirm-order-btn">Confirm Order</button>
+            <button class="btn btn-secondary ripple" id="cancel-order-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="success-modal">
+    <div class="modal-content success">
+        <h2>✓ Order Placed Successfully</h2>
+        <p>Your order has been sent to the kitchen.</p>
+        <p>Order ID: <strong id="order-id"></strong></p>
+        <button class="btn btn-primary ripple" id="close-success-btn">Continue</button>
+    </div>
+</div>
+
+<!-- Spin & Win result modal (frontend-only, no backend) -->
+<div class="modal" id="spin-result-modal">
+    <div class="modal-content success">
+        <h2 id="spin-result-icon">🎉</h2>
+        <p id="spin-result-text">Result</p>
+        <button class="btn btn-primary ripple" id="spin-result-close-btn">Nice!</button>
+    </div>
+</div>
+
+<!-- Floating Action Button -->
+<a href="#order" class="fab" id="fab-order" aria-label="Jump to your order" title="Jump to your order">
+    <i class="fa-solid fa-cart-shopping"></i>
+</a>
+
+<script src="js/main.js"></script>
+<script src="js/menu-data.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
